@@ -48,9 +48,12 @@ public class LoginView extends BorderPane {
     private Button btnIniciarSesion;
     private VBox cajaVertical;
     
+    private final String RUTA_ESTILOS = "/com/josuecastro/styles/";
+    
     
 
     public LoginView() {
+        this.getStylesheets().add(RUTA_ESTILOS + "LoginStyles.css");
         this.setPadding(new Insets(20));//para darle un marjen a la ventana
         
         //colocar bordes con objetos

@@ -4,10 +4,12 @@
  */
 package com.josuecastro.controller;
 
+import com.josuecastro.view.BienvenidaView;
 import com.josuecastro.view.LoginView;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javax.swing.JOptionPane;
@@ -60,6 +62,33 @@ public class SceneManager {
             errorPadre.printStackTrace();
         }
     }
+    
+    public void ventanaBienvenida(){
+        try{
+            //Metodo que oculta las opciones de ventna por defecto
+            this.escenarioSecundario.initStyle(StageStyle.TRANSPARENT);
+            this.escenarioSecundario.initModality(Modality.APPLICATION_MODAL);
+            BienvenidaView bienvenida = new BienvenidaView();
+            escenaPrincipal = new Scene(bienvenida , 200,300);
+            this.escenarioSecundario.setScene(escenaPrincipal);
+            this.escenarioSecundario.sizeToScene();
+            this.escenarioSecundario.showAndWait();
+            
+            LoginView loginView = LoginView.getInstanciaLoginView();
+            cambiarEscenaPrincipal (loginView,450,500);
+            this.escenaPrincipal.setFill(Color.TRANSPARENT);
+            new LoginController(loginView);
+            
+        }catch(NullPointerException objetoNulo){
+            JOptionPane.showMessageDialog(null,"Error de objeto nulo: Ventana Login");
+            objetoNulo.printStackTrace();            
+        }catch(Exception errorPadre){
+            JOptionPane.showMessageDialog(null,"Error Padre : Ventana Login");
+            errorPadre.printStackTrace();
+        }
+    }
+    
+    
     
     
     public static SceneManager getInstanciaSceneManager() {

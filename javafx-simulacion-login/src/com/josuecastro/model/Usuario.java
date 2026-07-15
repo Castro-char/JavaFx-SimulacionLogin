@@ -12,7 +12,7 @@ public class Usuario {
     
     private String nombreUsuario;
     
-    private String parword;
+    private String pasword;
     
     private String nombreCompleto;
     
@@ -23,7 +23,7 @@ public class Usuario {
 
     public Usuario(String nombreUsuario, String parword, String nombreCompleto, Rol rol) {
         this.nombreUsuario = nombreUsuario;
-        this.parword = parword;
+        this.pasword = parword;
         this.nombreCompleto = nombreCompleto;
         this.rol = rol;
     }
@@ -37,11 +37,11 @@ public class Usuario {
     }
 
     public String getParword() {
-        return parword;
+        return pasword;
     }
 
     public void setParword(String parword) {
-        this.parword = parword;
+        this.pasword = parword;
     }
 
     public String getNombreCompleto() {
